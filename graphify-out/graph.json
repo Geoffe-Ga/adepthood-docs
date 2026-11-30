@@ -5124,11 +5124,59 @@
       "_origin": "ast"
     },
     {
-      "id": "docs_reference_backend_domain_creek_vault_capabilities_and_tiers",
-      "label": "Capabilities and tiers",
+      "id": "docs_reference_backend_domain_creek_vault_custody_who_can_read_a_vault",
+      "label": "Custody: who can read a vault",
       "file_type": "document",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L30",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_load_bearing_invariants",
+      "label": "Load-bearing invariants",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L63",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_contract_version",
+      "label": "Contract version",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L89",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_capabilities",
+      "label": "Capabilities",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L128",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_tiers_and_the_wire_ceiling",
+      "label": "Tiers and the wire ceiling",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L154",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_vault_owner_binding",
+      "label": "Vault owner binding",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L194",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_error_vocabulary",
+      "label": "Error vocabulary",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L218",
       "_origin": "ast"
     },
     {
@@ -5136,7 +5184,23 @@
       "label": "Errors",
       "file_type": "document",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L46",
+      "source_location": "L241",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_writer_keys_and_inference_receipts",
+      "label": "Writer keys and inference receipts",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L273",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_handshake",
+      "label": "Handshake",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L292",
       "_origin": "ast"
     },
     {
@@ -5144,15 +5208,39 @@
       "label": "Value types",
       "file_type": "document",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L59",
+      "source_location": "L314",
       "_origin": "ast"
     },
     {
-      "id": "docs_reference_backend_domain_creek_vault_creekvaultclient_protocol_creek_vault_py_241_283",
-      "label": "`CreekVaultClient` protocol (`creek_vault.py:241-283`)",
+      "id": "docs_reference_backend_domain_creek_vault_pipeline_types",
+      "label": "Pipeline types",
       "file_type": "document",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L69",
+      "source_location": "L344",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_agent_activity",
+      "label": "Agent activity",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L357",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_client_protocols",
+      "label": "Client protocols",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L370",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_reference_backend_domain_creek_vault_persistence_linkage",
+      "label": "Persistence linkage",
+      "file_type": "document",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L408",
       "_origin": "ast"
     },
     {
@@ -14505,7 +14593,7 @@
     },
     {
       "source": "docs_reference_aptitude_course_manifest_pipeline",
-      "target": "home_runner_work_adepthood_docs_adepthood_docs_docs_reference_aptitude_course_url_md",
+      "target": "home_user_docs_wt_a_docs_reference_aptitude_course_url_md",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/aptitude-course/manifest-pipeline.md",
@@ -17505,11 +17593,71 @@
     },
     {
       "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
-      "target": "docs_reference_backend_domain_creek_vault_capabilities_and_tiers",
+      "target": "docs_reference_backend_domain_creek_vault_custody_who_can_read_a_vault",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L30",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_load_bearing_invariants",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_contract_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_capabilities",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_tiers_and_the_wire_ceiling",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_vault_owner_binding",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L194",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_error_vocabulary",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L218",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17519,7 +17667,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L46",
+      "source_location": "L241",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_writer_keys_and_inference_receipts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L273",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_handshake",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L292",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17529,27 +17697,47 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L59",
+      "source_location": "L314",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
-      "target": "docs_reference_backend_domain_creek_vault_creekvaultclient_protocol_creek_vault_py_241_283",
+      "target": "docs_reference_backend_domain_creek_vault_pipeline_types",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L69",
+      "source_location": "L344",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "docs_reference_backend_domain_creek_vault",
-      "target": "docs_reference_backend_domain_wheel",
-      "relation": "references",
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_agent_activity",
+      "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L79",
+      "source_location": "L357",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_client_protocols",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L370",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault_domain_creek_vault_the_vault_seam",
+      "target": "docs_reference_backend_domain_creek_vault_persistence_linkage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L408",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17559,7 +17747,17 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L85",
+      "source_location": "L413",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_reference_backend_domain_creek_vault",
+      "target": "docs_reference_backend_domain_wheel",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/reference/backend/domain/creek-vault.md",
+      "source_location": "L414",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17569,7 +17767,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/backend/domain/creek-vault.md",
-      "source_location": "L86",
+      "source_location": "L415",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22485,7 +22683,7 @@
     },
     {
       "source": "scripts_graph_readme",
-      "target": "home_runner_work_adepthood_docs_adepthood_docs_scripts_graph_requirements_txt",
+      "target": "home_user_docs_wt_a_scripts_graph_requirements_txt",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "scripts/graph/README.md",
