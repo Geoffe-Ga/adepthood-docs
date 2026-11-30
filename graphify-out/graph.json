@@ -14593,7 +14593,7 @@
     },
     {
       "source": "docs_reference_aptitude_course_manifest_pipeline",
-      "target": "home_user_docs_wt_a_docs_reference_aptitude_course_url_md",
+      "target": "home_runner_work_adepthood_docs_adepthood_docs_docs_reference_aptitude_course_url_md",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "docs/reference/aptitude-course/manifest-pipeline.md",
@@ -22683,7 +22683,7 @@
     },
     {
       "source": "scripts_graph_readme",
-      "target": "home_user_docs_wt_a_scripts_graph_requirements_txt",
+      "target": "home_runner_work_adepthood_docs_adepthood_docs_scripts_graph_requirements_txt",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "scripts/graph/README.md",
