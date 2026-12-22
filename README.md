@@ -58,3 +58,7 @@ mkdocs serve
 This repo is built out under epic
 [#1](https://github.com/Geoffe-Ga/adepthood-docs/issues/1), which defines
 the sync architecture and the issue graph that implements it.
+
+## License
+
+All rights reserved. See [`LICENSE`](./LICENSE).
