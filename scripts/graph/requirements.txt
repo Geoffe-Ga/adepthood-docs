@@ -8,4 +8,4 @@
 #
 # The weekly semantic pass (--backend claude) additionally needs the
 # `anthropic` package; it gets pinned here when that follow-up lands.
-graphifyy==0.9.26
+graphifyy==0.9.105
