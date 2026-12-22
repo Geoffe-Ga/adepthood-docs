@@ -764,6 +764,14 @@
       "_origin": "ast"
     },
     {
+      "id": "readme_license",
+      "label": "License",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L62",
+      "_origin": "ast"
+    },
+    {
       "id": "docs_architecture_adepthood",
       "label": "adepthood.md",
       "file_type": "document",
@@ -10578,6 +10586,26 @@
       "confidence": "EXTRACTED",
       "source_file": "README.md",
       "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme_adepthood_docs",
+      "target": "readme_license",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme",
+      "target": "home_runner_work_adepthood_docs_adepthood_docs_license_md",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L64",
       "weight": 1.0,
       "_origin": "ast"
     },
