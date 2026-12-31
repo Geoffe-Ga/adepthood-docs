@@ -19,7 +19,9 @@ the sync agent (see ``scripts/sync/PROMPT.md``)::
 
 Exit code is 0 even when the window is empty (``"prs": []``). Rate-limit
 responses (HTTP 403/429) skip the affected repo with a stderr warning and
-leave its watermark untouched, so a later run retries the same window.
+leave its watermark untouched, so a later run retries the same window. A
+dropped connection, a timeout or a 5xx answer is asked again a few seconds
+later, up to three times in all; after that the run fails.
 
 Usage::
 
@@ -30,9 +32,11 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -46,6 +50,7 @@ DEFAULT_MAX_PATCH_LINES = 3000
 DEFAULT_MAX_TOTAL_LINES = 15000
 REQUEST_TIMEOUT_SECONDS = 30
 RATE_LIMIT_STATUSES = frozenset({403, 429})
+RETRY_DELAYS_SECONDS = (2, 8)
 
 
 class RateLimitError(RuntimeError):
@@ -64,6 +69,10 @@ def _http_get_json(url: str) -> Any:
     non-empty; unauthenticated requests are allowed (all source repos are
     public). Raises :class:`RateLimitError` on 403/429 so callers can skip
     the repo gracefully; every other HTTP error propagates.
+
+    A run asks for every merged PR's files, and now and then GitHub drops one
+    of those connections. A GET changes nothing, so a transient failure (see :func:`_is_transient`)
+    is asked again after each of ``RETRY_DELAYS_SECONDS``, then propagates.
     """
     headers = {
         "Accept": "application/vnd.github+json",
@@ -74,6 +83,27 @@ def _http_get_json(url: str) -> Any:
     if token:
         headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(url, headers=headers)
+    for delay in RETRY_DELAYS_SECONDS:
+        try:
+            return _open_json(request)
+        except (OSError, http.client.HTTPException) as exc:
+            if not _is_transient(exc):
+                raise
+            _log(f"warning: {type(exc).__name__} from {url}, asking again in {delay}s")
+            time.sleep(delay)
+    return _open_json(request)
+
+
+def _is_transient(exc: Exception) -> bool:
+    """Whether asking again may work: a 5xx answer, or no complete answer at all."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code >= 500
+    return True
+
+
+def _open_json(request: urllib.request.Request) -> Any:
+    """Send ``request`` once and return the parsed JSON body."""
+    url = request.full_url
     try:
         with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
             return json.load(response)
