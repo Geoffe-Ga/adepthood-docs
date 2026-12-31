@@ -5,7 +5,10 @@ Runs with ``python3 -m pytest scripts/sync/ -q`` using only stdlib + pytest.
 
 from __future__ import annotations
 
+import http.client
+import io
 import json
+import urllib.error
 import urllib.parse
 from pathlib import Path
 from typing import Any
@@ -295,6 +298,66 @@ def test_rate_limit_skips_repo_and_keeps_watermark(
     assert payload["new_watermarks"][limited] == WATERMARK
     assert [pr["number"] for pr in payload["prs"]] == [31]
     assert "skipping" in capsys.readouterr().err
+
+
+URL = "https://api.github.com/repos/o/r/pulls"
+DROPPED = http.client.RemoteDisconnected("Remote end closed connection without response")
+
+
+def _http_error(code: int) -> urllib.error.HTTPError:
+    """Build the error urllib raises for an HTTP ``code``."""
+    return urllib.error.HTTPError(URL, code, "refused", http.client.HTTPMessage(), None)
+
+
+def _answers(monkeypatch: pytest.MonkeyPatch, *answers: Exception | bytes) -> list[float]:
+    """Serve ``answers`` in turn from urlopen, and return the waits between them."""
+    queue = list(answers)
+    waits: list[float] = []
+
+    def urlopen(_request: object, timeout: float) -> io.BytesIO:
+        answer = queue.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return io.BytesIO(answer)
+
+    monkeypatch.setattr(cmp_mod.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(cmp_mod.time, "sleep", waits.append)
+    return waits
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [DROPPED, TimeoutError("timed out"), urllib.error.URLError("reset"), _http_error(502)],
+    ids=["dropped", "timeout", "network", "502"],
+)
+def test_transient_failure_is_asked_again(
+    monkeypatch: pytest.MonkeyPatch, failure: Exception
+) -> None:
+    """Two failures in a row still end in the answer, after both waits."""
+    waits = _answers(monkeypatch, failure, failure, b"[1]")
+    assert cmp_mod._http_get_json(URL) == [1]
+    assert waits == [2, 8]
+
+
+def test_a_lasting_failure_still_fails_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The third failure propagates, so an outage never reads as a quiet window."""
+    _answers(monkeypatch, DROPPED, DROPPED, DROPPED)
+    with pytest.raises(http.client.RemoteDisconnected):
+        cmp_mod._http_get_json(URL)
+
+
+@pytest.mark.parametrize(
+    ("code", "raised"),
+    [(404, urllib.error.HTTPError), (403, cmp_mod.RateLimitError), (429, cmp_mod.RateLimitError)],
+)
+def test_a_refusal_is_never_asked_again(
+    monkeypatch: pytest.MonkeyPatch, code: int, raised: type[Exception]
+) -> None:
+    """A 4xx is an answer: asking again would only spend the rate limit."""
+    waits = _answers(monkeypatch, _http_error(code))
+    with pytest.raises(raised):
+        cmp_mod._http_get_json(URL)
+    assert waits == []
 
 
 def test_files_capped_at_two_hundred(
